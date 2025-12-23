@@ -241,7 +241,8 @@ def configure(env: "SConsEnvironment"):
             "IOSurface",
         ]
     )
-    env.Append(LIBS=["pthread", "z"])
+    if env["library_type"] != "static_library":
+        env.Append(LIBS=["pthread", "z"])
 
     extra_frameworks = set()
 
