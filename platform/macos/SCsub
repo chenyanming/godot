@@ -2,6 +2,7 @@
 from misc.utility.scons_hints import *
 
 import platform_macos_builders
+from platform_methods import combine_libs_apple_embedded
 
 Import("env")
 
@@ -46,7 +47,10 @@ libgodot_files = [
 ]
 
 if env["library_type"] == "static_library":
-    prog = env.add_library("#bin/godot", common_files + libgodot_files)
+    macos_lib = env.add_library("macos", common_files + libgodot_files)
+    prog = env.CommandNoCache(
+        "#bin/libgodot" + env["LIBSUFFIX"], [macos_lib] + env["LIBS"], env.Run(combine_libs_apple_embedded)
+    )
 elif env["library_type"] == "shared_library":
     prog = env.add_shared_library("#bin/godot", common_files + libgodot_files)
 else:
